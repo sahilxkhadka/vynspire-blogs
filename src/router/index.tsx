@@ -1,16 +1,17 @@
-import { Routes, Route } from "react-router";
 import { lazy } from "react";
+import { Route, Routes } from "react-router";
 
 import * as path from "./path";
-import AuthLayout from "@/app/auth/layout";
 
 const PublicRoute = lazy(() => import("./routes/PublicRoute"));
 const PrivateRoute = lazy(() => import("./routes/PrivateRoute"));
 
+const AuthLayout = lazy(() => import("@/app/auth/layout"));
 const LoginPage = lazy(() => import("@/app/auth/login"));
 const RegisterPage = lazy(() => import("@/app/auth/register"));
 
-const HomePage = lazy(() => import("@/app/home"));
+const DashboardLoayout = lazy(() => import("@/app/dashboard/layout"));
+const HomePage = lazy(() => import("@/app/dashboard/home"));
 
 export default function AppRouter() {
   return (
@@ -23,7 +24,9 @@ export default function AppRouter() {
       </Route>
 
       <Route element={<PrivateRoute />}>
-        <Route path={path.HOME_ROUTE} element={<HomePage />} />
+        <Route element={<DashboardLoayout />}>
+          <Route path={path.HOME_ROUTE} element={<HomePage />} />
+        </Route>
       </Route>
     </Routes>
   );

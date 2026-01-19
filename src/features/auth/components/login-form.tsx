@@ -1,4 +1,4 @@
-import useLocalStorage from "@/hooks/useLocalStorage";
+import useLocalStorage from "@/hooks/use-local-storage";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { HOME_ROUTE, REGISTER_ROUTE } from "@/router/path";
@@ -9,12 +9,14 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+import { useAuthContext } from "@/hooks/use-auth-context";
 import { loginFormSchema } from "../schema";
 
 type TLoginForm = z.infer<typeof loginFormSchema>;
 
 export default function LoginForm() {
-  const [, setUser] = useLocalStorage("user");
+  const [, setStoredUser] = useLocalStorage("user");
+  const { setUserInfo } = useAuthContext();
 
   const navigate = useNavigate();
 
@@ -29,11 +31,12 @@ export default function LoginForm() {
   const onSubmit = async (data: TLoginForm) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      setUser({
+      const payload = {
         email: data.email,
-        password: data.password,
         token: crypto.randomUUID(),
-      });
+      };
+      setUserInfo(payload);
+      setStoredUser(payload);
       navigate(HOME_ROUTE);
     } catch (error) {
       console.log(error);

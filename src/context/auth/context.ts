@@ -8,6 +8,7 @@ export type TUser = {
 export interface AuthContextType {
   userInfo: TUser | null;
   setUserInfo: Dispatch<SetStateAction<TUser | null>>;
+  logout: () => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(

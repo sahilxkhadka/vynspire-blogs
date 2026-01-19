@@ -7,14 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-import useLocalStorage from "@/hooks/useLocalStorage";
+import { useAuthContext } from "@/hooks/use-auth-context";
+import useLocalStorage from "@/hooks/use-local-storage";
 import { HOME_ROUTE, LOGIN_ROUTE } from "@/router/path";
 import { registerFormSchema } from "../schema";
 
 type TRegisterForm = z.infer<typeof registerFormSchema>;
 
 export default function RegisterForm() {
-  const [, setUser] = useLocalStorage("user");
+  const [, setStoredUser] = useLocalStorage("user");
+  const { setUserInfo } = useAuthContext();
 
   const navigate = useNavigate();
 
@@ -30,11 +32,12 @@ export default function RegisterForm() {
   const onSubmit = async (data: TRegisterForm) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      setUser({
+      const payload = {
         email: data.email,
-        password: data.password,
         token: crypto.randomUUID(),
-      });
+      };
+      setUserInfo(payload);
+      setStoredUser(payload);
       navigate(HOME_ROUTE);
     } catch (error) {
       console.log(error);
