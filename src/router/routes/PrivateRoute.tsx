@@ -1,11 +1,11 @@
-import { Navigate, Outlet } from "react-router";
 import { Suspense } from "react";
+import { Navigate, Outlet } from "react-router";
 
-import useLocalStorage from "@/hooks/useLocalStorage";
+import { useAuthContext } from "@/hooks/use-auth-context";
 
 export default function PrivateRoute() {
-  const [user] = useLocalStorage("user");
-  const token = user?.token;
+  const { userInfo } = useAuthContext();
+  const token = userInfo?.token;
   return !token ? (
     <Navigate to='/login' replace />
   ) : (
