@@ -1,8 +1,8 @@
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { REGISTER_ROUTE } from "@/router/path";
-import { NavLink } from "react-router";
+import { HOME_ROUTE, REGISTER_ROUTE } from "@/router/path";
+import { NavLink, useNavigate } from "react-router";
 import z from "zod";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -15,6 +15,9 @@ type TLoginForm = z.infer<typeof loginFormSchema>;
 
 export default function LoginForm() {
   const [, setUser] = useLocalStorage("user");
+
+  const navigate = useNavigate();
+
   const form = useForm<TLoginForm>({
     defaultValues: {
       email: "",
@@ -23,13 +26,15 @@ export default function LoginForm() {
     resolver: zodResolver(loginFormSchema),
   });
 
-  const onSubmit = (data: TLoginForm) => {
+  const onSubmit = async (data: TLoginForm) => {
     try {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       setUser({
         email: data.email,
         password: data.password,
         token: crypto.randomUUID(),
       });
+      navigate(HOME_ROUTE);
     } catch (error) {
       console.log(error);
     }
@@ -82,7 +87,9 @@ export default function LoginForm() {
             Sign Up
           </NavLink>
         </div>
-        <Button>Login</Button>
+        <Button type='submit' loading={form.formState.isSubmitting}>
+          Login
+        </Button>
       </div>
     </form>
   );

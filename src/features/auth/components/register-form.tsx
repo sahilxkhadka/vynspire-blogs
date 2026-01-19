@@ -1,20 +1,23 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import z from "zod";
 
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 import useLocalStorage from "@/hooks/useLocalStorage";
+import { HOME_ROUTE, LOGIN_ROUTE } from "@/router/path";
 import { registerFormSchema } from "../schema";
-import { LOGIN_ROUTE } from "@/router/path";
 
 type TRegisterForm = z.infer<typeof registerFormSchema>;
 
 export default function RegisterForm() {
   const [, setUser] = useLocalStorage("user");
+
+  const navigate = useNavigate();
+
   const form = useForm<TRegisterForm>({
     defaultValues: {
       email: "",
@@ -24,13 +27,15 @@ export default function RegisterForm() {
     resolver: zodResolver(registerFormSchema),
   });
 
-  const onSubmit = (data: TRegisterForm) => {
+  const onSubmit = async (data: TRegisterForm) => {
     try {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       setUser({
         email: data.email,
         password: data.password,
         token: crypto.randomUUID(),
       });
+      navigate(HOME_ROUTE);
     } catch (error) {
       console.log(error);
     }
@@ -98,7 +103,9 @@ export default function RegisterForm() {
           </NavLink>
         </div>
 
-        <Button>Register</Button>
+        <Button type='submit' loading={form.formState.isSubmitting}>
+          Register
+        </Button>
       </div>
     </form>
   );
