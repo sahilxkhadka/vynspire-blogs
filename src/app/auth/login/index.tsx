@@ -9,16 +9,14 @@ import {
 
 export default function LoginPage() {
   return (
-    <div className='h-full flex justify-center min-h-dvh items-center'>
-      <Card className='w-full sm:max-w-md'>
-        <CardHeader>
-          <CardTitle>Register</CardTitle>
-          <CardDescription>Welcome to Vynspire Blogs</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <LoginForm />
-        </CardContent>
-      </Card>
-    </div>
+    <Card className='w-full sm:max-w-md'>
+      <CardHeader>
+        <CardTitle>Login</CardTitle>
+        <CardDescription>Welcome back. Login to get started.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <LoginForm />
+      </CardContent>
+    </Card>
   );
 }
