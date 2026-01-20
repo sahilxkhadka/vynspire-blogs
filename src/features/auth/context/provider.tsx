@@ -16,7 +16,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setUserInfo(null);
-    localStorage.clear();
+    localStorage.removeItem("user");
     navigate(LOGIN_ROUTE);
   };
 

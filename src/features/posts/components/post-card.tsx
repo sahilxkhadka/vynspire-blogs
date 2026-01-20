@@ -19,7 +19,7 @@ const PostCard = ({ post }: { post: TPost }) => {
     navigate(`/${post.id.toString()}`);
   };
   return (
-    <Card className='overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group'>
+    <Card className='overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group pt-0'>
       <div className='h-24 w-full bg-linear-to-br from-indigo-500/20 via-purple-500/10 to-transparent group-hover:from-indigo-500/30 transition-colors duration-500' />
 
       <CardHeader className='space-y-1 -mt-10'>
