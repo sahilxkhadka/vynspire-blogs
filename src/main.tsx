@@ -6,13 +6,25 @@ import App from "./App.tsx";
 
 import { AuthProvider } from "./context/auth/provider.tsx";
 import "./index.css";
+import ErrorBoundary from "./app/error-boundary/index.tsx";
+import { PostsProvider } from "./features/posts/context/posts/provider.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
+    <ErrorBoundary
+      fallback={
+        <div className='flex h-dvh items-center justify-center'>
+          Something went wrong.
+        </div>
+      }
+    >
+      <BrowserRouter>
+        <AuthProvider>
+          <PostsProvider>
+            <App />
+          </PostsProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   </StrictMode>,
 );

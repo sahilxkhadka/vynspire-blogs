@@ -1,34 +1,23 @@
-import { useState, useEffect } from "react";
-
-interface Post {
-  id: number;
-  title: string;
-}
+import { useContext } from "react";
+import { PostsContext } from "../context/posts/context";
 
 export const usePosts = (id?: number) => {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const context = useContext(PostsContext);
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      setLoading(true);
-      try {
-        const response = await fetch(
-          "https://my-json-server.typicode.com/typicode/demo/posts",
-        );
-        const data = await response.json();
-        setPosts(data);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  if (!context) {
+    throw new Error("usePosts must be used within a PostsProvider");
+  }
 
-    fetchPosts();
-  }, []);
+  const { posts, loading, createPost, editPost, deletePost } = context;
 
   const post = id ? (posts.find((p) => p.id === id) ?? null) : null;
 
-  return { loading, posts, post };
+  return {
+    posts,
+    loading,
+    post,
+    createPost,
+    editPost,
+    deletePost,
+  };
 };
