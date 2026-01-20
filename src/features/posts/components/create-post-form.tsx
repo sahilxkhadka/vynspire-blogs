@@ -1,25 +1,25 @@
-import { zodResolver } from "@hookform/resolvers/zod";
+import type { Dispatch, SetStateAction } from "react";
 import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Field, FieldLabel, FieldError } from "@/components/ui/field";
-import { usePosts } from "../hooks/use-posts";
-import type { Dispatch, SetStateAction } from "react";
 
-const formSchema = z.object({
-  title: z.string().min(2, "Title must be at least 2 characters."),
-  body: z.string().min(10, "Description must be at least 10 characters."),
-});
+import { usePosts } from "../hooks/use-posts";
+import { postFormSchema } from "../schema";
+
+type TCreatePostForm = z.infer<typeof postFormSchema>;
 
 export function CreatePostForm({
   setIsDialogOpen,
 }: {
   setIsDialogOpen: Dispatch<SetStateAction<boolean>>;
 }) {
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<TCreatePostForm>({
+    resolver: zodResolver(postFormSchema),
     defaultValues: {
       title: "",
       body: "",
@@ -28,7 +28,7 @@ export function CreatePostForm({
 
   const { createPost } = usePosts();
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: TCreatePostForm) {
     try {
       await new Promise((resolve) => setTimeout(resolve, 700));
       createPost({

@@ -9,7 +9,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-import { useAuthContext } from "@/hooks/use-auth-context";
+import { useAuthContext } from "@/features/auth/hooks/use-auth";
 import { loginFormSchema } from "../schema";
 
 type TLoginForm = z.infer<typeof loginFormSchema>;

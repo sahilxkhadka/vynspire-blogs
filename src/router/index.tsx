@@ -11,7 +11,8 @@ const LoginPage = lazy(() => import("@/app/auth/login"));
 const RegisterPage = lazy(() => import("@/app/auth/register"));
 
 const DashboardLoayout = lazy(() => import("@/app/dashboard/layout"));
-const HomePage = lazy(() => import("@/app/dashboard/home"));
+const HomePage = lazy(() => import("@/app/dashboard/posts"));
+const PostDetailPage = lazy(() => import("@/app/dashboard/posts/view"));
 
 export default function AppRouter() {
   return (
@@ -26,6 +27,7 @@ export default function AppRouter() {
       <Route element={<PrivateRoute />}>
         <Route element={<DashboardLoayout />}>
           <Route path={path.HOME_ROUTE} element={<HomePage />} />
+          <Route path={`${path.HOME_ROUTE}/:id`} element={<PostDetailPage />} />
         </Route>
       </Route>
     </Routes>

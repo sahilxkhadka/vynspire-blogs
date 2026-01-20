@@ -1,7 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { useAuthContext } from "@/hooks/use-auth-context";
-import { User2 } from "lucide-react";
 import { Outlet } from "react-router";
+import { User2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+
+import { useAuthContext } from "@/features/auth/hooks/use-auth";
 
 export default function DashboardLayout() {
   const { userInfo, logout } = useAuthContext();

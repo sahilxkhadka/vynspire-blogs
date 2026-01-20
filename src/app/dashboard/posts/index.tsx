@@ -1,5 +1,8 @@
-import { usePosts } from "@/features/posts/hooks/use-posts";
 import { Loader2, Plus } from "lucide-react";
+import { useState } from "react";
+
+import { CreatePostForm } from "@/features/posts/components/create-post-form";
+import PostCard from "@/features/posts/components/post-card";
 import {
   Dialog,
   DialogContent,
@@ -9,9 +12,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { CreatePostForm } from "@/features/posts/components/create-post-form";
-import PostCard from "@/features/posts/components/post-card";
-import { useState } from "react";
+
+import { usePosts } from "@/features/posts/hooks/use-posts";
 
 export default function HomePage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -57,7 +59,7 @@ export default function HomePage() {
       ) : (
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
           {posts.map((post) => (
-            <PostCard key={post.id} title={post.title} />
+            <PostCard key={post.id} post={post} />
           ))}
         </div>
       )}

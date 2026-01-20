@@ -1,26 +1,30 @@
+import { useNavigate } from "react-router";
+import { ArrowRight } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
-  CardFooter,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
-interface PostCardProps {
-  title: string;
-}
+import type { TPost } from "../context/context";
 
-const PostCard = ({ title }: PostCardProps) => {
+const PostCard = ({ post }: { post: TPost }) => {
+  const navigate = useNavigate();
+  const handleView = () => {
+    navigate(`/${post.id.toString()}`);
+  };
   return (
     <Card className='overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group'>
       <div className='h-24 w-full bg-linear-to-br from-indigo-500/20 via-purple-500/10 to-transparent group-hover:from-indigo-500/30 transition-colors duration-500' />
 
       <CardHeader className='space-y-1 -mt-10'>
         <CardTitle className='text-xl font-bold line-clamp-1 capitalize'>
-          {title}
+          {post.title}
         </CardTitle>
       </CardHeader>
 
@@ -33,7 +37,12 @@ const PostCard = ({ title }: PostCardProps) => {
       </CardContent>
 
       <CardFooter className='pt-0'>
-        <Button variant={"outline"} className='w-full '>
+        <Button
+          type='button'
+          variant={"outline"}
+          className='w-full'
+          onClick={handleView}
+        >
           <span className='flex items-center'>
             View Post
             <ArrowRight className='h-4 w-4 transform group-hover:translate-x-1 transition-transform' />

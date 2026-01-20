@@ -1,9 +1,9 @@
 import React from "react";
 
-interface Props {
+type Props = {
   fallback: React.ReactNode;
   children: React.ReactNode;
-}
+};
 
 class ErrorBoundary extends React.Component<Props> {
   state = { hasError: false };

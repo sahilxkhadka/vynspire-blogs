@@ -5,12 +5,10 @@ export type TUser = {
   token: string;
 };
 
-export interface AuthContextType {
+export type TAuthContext = {
   userInfo: TUser | null;
   setUserInfo: Dispatch<SetStateAction<TUser | null>>;
   logout: () => void;
-}
+};
 
-export const AuthContext = createContext<AuthContextType | undefined>(
-  undefined,
-);
+export const AuthContext = createContext<TAuthContext | undefined>(undefined);

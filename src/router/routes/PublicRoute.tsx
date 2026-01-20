@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Navigate, Outlet } from "react-router";
 
-import { useAuthContext } from "@/hooks/use-auth-context";
+import { useAuthContext } from "@/features/auth/hooks/use-auth";
 import { HOME_ROUTE } from "../path";
 
 export default function PublicRoute() {

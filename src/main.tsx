@@ -4,10 +4,10 @@ import { StrictMode } from "react";
 
 import App from "./App.tsx";
 
-import { AuthProvider } from "./context/auth/provider.tsx";
+import { AuthProvider } from "./features/auth/context/provider.tsx";
 import "./index.css";
 import ErrorBoundary from "./app/error-boundary/index.tsx";
-import { PostsProvider } from "./features/posts/context/posts/provider.tsx";
+import { PostsProvider } from "./features/posts/context/provider.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

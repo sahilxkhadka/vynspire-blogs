@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { PostsContext } from "../context/posts/context";
+import { PostsContext } from "../context/context";
 
 export const usePosts = (id?: number) => {
   const context = useContext(PostsContext);

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-import { useAuthContext } from "@/hooks/use-auth-context";
+import { useAuthContext } from "@/features/auth/hooks/use-auth";
 import useLocalStorage from "@/hooks/use-local-storage";
 import { HOME_ROUTE, LOGIN_ROUTE } from "@/router/path";
 import { registerFormSchema } from "../schema";

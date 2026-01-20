@@ -5,14 +5,12 @@ export type TPost = {
   title: string;
 };
 
-export interface PostsContextType {
+export type TPostsContext = {
   posts: TPost[];
   loading: boolean;
   createPost: (post: Omit<TPost, "id">) => void;
   editPost: (id: number, data: Partial<TPost>) => void;
   deletePost: (id: number) => void;
-}
+};
 
-export const PostsContext = createContext<PostsContextType | undefined>(
-  undefined,
-);
+export const PostsContext = createContext<TPostsContext | undefined>(undefined);

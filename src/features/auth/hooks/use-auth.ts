@@ -1,4 +1,4 @@
-import { AuthContext } from "@/context/auth/context";
+import { AuthContext } from "@/features/auth/context/context";
 import { useContext } from "react";
 
 export function useAuthContext() {
